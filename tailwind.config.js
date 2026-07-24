@@ -1,0 +1,11 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: { brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 950: '#172554' } },
+      boxShadow: { card: '0 1px 3px rgba(15,23,42,.04), 0 10px 28px rgba(15,23,42,.04)' },
+    },
+  },
+  plugins: [],
+};

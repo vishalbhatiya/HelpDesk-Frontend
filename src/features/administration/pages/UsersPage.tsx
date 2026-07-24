@@ -1,0 +1,10 @@
+import { Avatar, Button, Input, Select, Table } from 'antd';
+import { Plus, Search } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { PageHeader } from '@/shared/components/PageHeader';
+import { StatusTag } from '@/shared/components/StatusTag';
+import { initials } from '@/shared/utils/format';
+import { useUsers } from '../api/administration.queries';
+import type { User } from '@/types';
+
+export function UsersPage() { const query = useUsers(); const [search, setSearch] = useState(''); const [role, setRole] = useState('all'); const data = useMemo(() => (query.data ?? []).filter((u) => `${u.name} ${u.email}`.toLowerCase().includes(search.toLowerCase()) && (role === 'all' || u.role === role)), [query.data, search, role]); const columns = [{ title: 'User', render: (_: unknown, u: User) => <div className="flex items-center gap-3"><Avatar className="bg-brand-100 text-brand-700">{initials(u.name)}</Avatar><div><strong>{u.name}</strong><span className="block text-xs text-slate-400">{u.email}</span></div></div> }, { title: 'Employee code', dataIndex: 'employeeCode' }, { title: 'Role', dataIndex: 'role' }, { title: 'Department', dataIndex: 'department' }, { title: 'Status', dataIndex: 'status', render: (v: User['status']) => <StatusTag value={v} /> }, { title: '', render: () => <Button size="small">Edit</Button> }]; return <><PageHeader title="Users" subtitle="Manage employees, agents, and administrators." actions={<Button type="primary" icon={<Plus size={16} />}>Add user</Button>} /><section className="page-card overflow-hidden"><div className="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row"><Input prefix={<Search size={16} />} placeholder="Search name or email" value={search} onChange={(e) => setSearch(e.target.value)} className="sm:max-w-sm" /><Select value={role} onChange={setRole} className="sm:ml-auto sm:w-44" options={[{ value: 'all', label: 'All roles' }, ...['Super Admin', 'Support Agent', 'Employee'].map((value) => ({ value, label: value }))]} /></div><Table rowKey="id" loading={query.isLoading} columns={columns} dataSource={data} scroll={{ x: 800 }} pagination={false} /></section></>; }

@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply border-slate-200; }
+  html { @apply bg-slate-50; }
+  body {
+    @apply m-0 min-w-[320px] bg-slate-50 text-slate-900 antialiased;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  ::selection { @apply bg-brand-100 text-brand-950; }
+}
+
+@layer components {
+  .page-card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-card; }
+  .lift-card { @apply transition duration-200 hover:-translate-y-0.5 hover:border-brand-100 hover:shadow-lg; }
+  .page-title { @apply text-2xl font-bold tracking-tight text-slate-950 sm:text-[28px]; }
+  .page-subtitle { @apply mt-1.5 max-w-2xl text-sm leading-6 text-slate-500; }
+  .section-title { @apply text-base font-semibold tracking-tight text-slate-900; }
+}
+
+.ant-layout { background: transparent !important; }
+.app-canvas {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(59, 130, 246, .07), transparent 26rem),
+    #f8fafc !important;
+}
+.app-sidebar .ant-menu { background: transparent !important; color: #94a3b8; }
+.app-sidebar .ant-menu-item-group-title { padding: 24px 16px 8px !important; color: #64748b !important; font-size: 10px !important; font-weight: 700; letter-spacing: .12em; }
+.app-sidebar .ant-menu-item { height: 44px; margin-block: 4px; color: #cbd5e1; }
+.app-sidebar .ant-menu-item:hover { background: rgba(255, 255, 255, .06) !important; color: #fff !important; }
+.app-sidebar .ant-menu-item-selected { background: linear-gradient(90deg, rgba(59, 130, 246, .28), rgba(59, 130, 246, .12)) !important; color: #fff !important; }
+.app-sidebar .ant-menu-item-selected::after { border-inline-end-color: #60a5fa !important; }
+.ant-btn { box-shadow: none; font-weight: 600; }
+.ant-btn-primary { box-shadow: 0 6px 16px rgba(37, 99, 235, .18); }
+.ant-input-affix-wrapper,
+.ant-input,
+.ant-select-selector { transition: border-color .2s, box-shadow .2s !important; }
+.ant-table-wrapper .ant-table-thead > tr > th { background: #f8fafc; color: #64748b; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.ant-table-wrapper .ant-table-tbody > tr > td { border-bottom-color: #f1f5f9; }
+.ant-table-wrapper .ant-table-tbody > tr:hover > td { background: #f8fbff !important; }
+.ant-pagination .ant-pagination-item-active { box-shadow: 0 2px 8px rgba(37, 99, 235, .12); }
+.ant-upload-wrapper .ant-upload-drag { background: #f8fafc; border-color: #cbd5e1; transition: border-color .2s, background .2s; }
+.ant-upload-wrapper .ant-upload-drag:hover { background: #f8fbff; border-color: #3b82f6; }
+
+/* Keep form labels consistently above their controls across every feature. */
+.ant-form-item .ant-form-item-row {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.ant-form-item .ant-form-item-label {
+  flex: none;
+  max-width: 100%;
+  padding: 0 0 6px;
+  overflow: visible;
+  text-align: left;
+  white-space: normal;
+}
+
+.ant-form-item .ant-form-item-label > label {
+  width: 100%;
+  height: auto;
+}
+
+.ant-form-item .ant-form-item-control {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .ant-table-wrapper .ant-table { font-size: 13px; }
+  .ant-table-wrapper .ant-table-thead > tr > th,
+  .ant-table-wrapper .ant-table-tbody > tr > td { padding: 12px; }
+}
